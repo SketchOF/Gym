@@ -46,8 +46,8 @@
 
     body {
       padding-top: var(--safe-top);
-      padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 92px);
-      min-height: 100vh;
+      padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 94px);
+      min-height: 100dvh;
     }
 
     .app {
@@ -311,6 +311,24 @@
       margin: 0;
     }
 
+    .ex-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ex-counter.complete {
+      color: var(--accent);
+      border-color: rgba(34, 197, 94, 0.4);
+      background: var(--accent-dim);
+    }
+
     .ex-actions {
       display: flex;
       gap: 6px;
@@ -373,6 +391,12 @@
       background: var(--amber-dim);
       color: #FCD34D;
       border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .badge.asym {
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.4);
     }
 
     .setup-toggle {
@@ -513,11 +537,11 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 8px 10px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       z-index: 40;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
@@ -532,16 +556,17 @@
     }
 
     .timer-time {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      min-width: 60px;
+      min-width: 64px;
       letter-spacing: 0.4px;
+      cursor: pointer;
     }
 
     .timer-presets {
       display: flex;
-      gap: 4px;
+      gap: 5px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -554,11 +579,11 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 7px 8px;
+      padding: 7px 10px;
       border-radius: 10px;
-      min-height: 36px;
+      min-height: 38px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -567,18 +592,7 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #052E16;
-      padding: 7px 11px;
-    }
-
-    .t-btn.ios-sync {
-      color: var(--muted);
-      padding: 7px 8px;
-    }
-
-    .t-btn.ios-sync.on {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--blue);
-      color: var(--blue);
+      padding: 7px 14px;
     }
 
     nav.tabbar {
@@ -661,6 +675,19 @@
       margin-top: 3px;
     }
 
+    .chart-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-meta strong {
+      color: var(--text);
+    }
+
     table.data-table {
       width: 100%;
       border-collapse: collapse;
@@ -728,6 +755,13 @@
       line-height: 1.45;
     }
 
+    .hist-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
     .chart-wrap {
       width: 100%;
       height: 190px;
@@ -748,6 +782,18 @@
 
     .guide-list strong {
       color: var(--text);
+    }
+
+    .transfer-box {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 10px;
+      resize: vertical;
     }
 
     .toast {
@@ -837,7 +883,7 @@
     <header class="topbar">
       <div>
         <div class="brand"><span class="brand-dot"></span>ПОДХОД</div>
-        <div class="brand-sub">Верх / Низ · 70 подходов · Баланс сторон</div>
+        <div class="brand-sub">Верх / Низ · 73 подхода · Баланс сторон</div>
       </div>
       <div class="pill-next" id="nextDayBadge">След: <span>ПН</span></div>
     </header>
@@ -897,6 +943,7 @@
       <div class="card">
         <div style="font-size:15px;font-weight:700;margin-bottom:8px">График прогресса</div>
         <select id="chartExerciseSelect"></select>
+        <div class="chart-meta" id="chartMeta"></div>
         <div class="chart-wrap" id="chartWrap"></div>
       </div>
 
@@ -930,7 +977,7 @@
           <li><strong>Таймер в односторонних:</strong> автозапуск сработает сам, когда отметишь галочкой ✓ <strong>обе стороны</strong> одного подхода (неважно, начал с левой или с правой).</li>
           <li><strong>Двойная прогрессия:</strong> достиг верхней границы повторов во всех рабочих подходах (обеими сторонами) с целевым RIR и чистой техникой → добавь минимальный шаг веса (бейдж <strong>+ вес!</strong>).</li>
           <li><strong>Запас повторов (RIR):</strong> 1–2 на большинстве упражнений, 2 на гакке/платформе, 2–3 на румынской тяге (RDL).</li>
-          <li><strong>Связка ПТ → СБ:</strong> все пятничные горизонтальные тяги с опорой грудью. Если в субботу на RDL устаёт хват — используй лямки.</li>
+          <li><strong>Связка ПТ → СБ:</strong> все пятничные горизонтальные тяги с опорой грудью. В субботу ягодичный мост добивает пиковое сокращение ягодиц без нагрузки на поясницу; при усталости хвата на RDL используй лямки.</li>
           <li><strong>Когда делать Deload (5–7 дней):</strong> падение повторов 2 тренировки подряд, плохой сон или дискомфорт в суставах. Сократи подходы вдвое и держи RIR 3–4.</li>
         </ul>
       </div>
@@ -939,31 +986,25 @@
     <!-- VIEW: DATA -->
     <section id="view-data" class="view">
       <div class="card">
-        <h3 style="margin:0 0 6px;font-size:16px">Таймер на экране блокировки (iPhone)</h3>
-        <p style="font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.45">
-          Включи кнопку <strong>🔒 iOS</strong> в нижней панели таймера, чтобы при отметке подхода запускался системный таймер iPhone (виден на заблокированном экране и в Dynamic Island).
-        </p>
-        <ol class="guide-list">
-          <li>Открой приложение <strong>Команды (Shortcuts)</strong> и нажми <strong>+</strong>.</li>
-          <li>Назови команду ровно <strong>PodhodTimer</strong>.</li>
-          <li>Добавь действие <strong>Запустить таймер (Start Timer)</strong>.</li>
-          <li>Нажми на число времени → выбери <strong>Входные данные команды (Shortcut Input)</strong>, единицы — <strong>секунд</strong>.</li>
-        </ol>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 6px;font-size:16px">Резервная копия и экспорт</h3>
+        <h3 style="margin:0 0 6px;font-size:16px">Перенос прогресса и резервная копия</h3>
         <p style="font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.45">
-          Все данные хранятся локально в памяти Safari на этом iPhone. Делай экспорт JSON раз в 2–4 недели, чтобы не потерять историю и при желании скинуть её на анализ.
+          Весь прогресс (история тренировок, черновики и заметки по тренажёрам) хранится в памяти браузера. Чтобы перенести данные в новую версию или на другой телефон — скачай JSON-файл или скопируй резервный код ниже.
         </p>
-        <div style="display:grid;gap:8px">
-          <button class="btn btn-primary btn-block" id="exportJsonBtn">↓ Скачать JSON (полная копия)</button>
-          <button class="btn btn-block" id="exportTextBtn">↓ Скачать текст для анализа</button>
+        <div style="display:grid;gap:8px;margin-bottom:14px">
+          <button class="btn btn-primary btn-block" id="exportJsonBtn">↓ Скачать весь прогресс (JSON)</button>
+          <button class="btn btn-block" id="copyBackupCodeBtn">📋 Скопировать код прогресса в буфер</button>
           <label class="btn btn-block" style="cursor:pointer">
-            ↑ Импортировать JSON
-            <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none" />
+            ↑ Загрузить прогресс из JSON-файла
+            <input type="file" id="importJsonInput" accept="application/json,.json,text/plain" style="display:none" />
           </label>
+          <button class="btn btn-block" id="exportTextBtn">↓ Скачать текстовый отчёт (.txt)</button>
         </div>
+
+        <div class="field-box" style="margin-bottom:8px">
+          <label for="transferCodeBox">Быстрый перенос текстом (вставь JSON-код из старой версии)</label>
+          <textarea id="transferCodeBox" class="transfer-box" rows="3" placeholder='Вставь сюда скопированный JSON-код и нажми «Восстановить из текста»...'></textarea>
+        </div>
+        <button class="btn btn-block" id="importTextCodeBtn">Восстановить прогресс из текста</button>
       </div>
 
       <div class="card">
@@ -985,14 +1026,13 @@
 
   <!-- FLOATING REST TIMER -->
   <div class="timer-pill" id="timerPill">
-    <div class="timer-time" id="timerDisplay">02:30</div>
+    <div class="timer-time" id="timerDisplay" title="Тап — +15с, двойной тап — сброс">02:30</div>
     <div class="timer-presets">
       <button class="t-btn" data-sec="30">0:30</button>
       <button class="t-btn" data-sec="90">1:30</button>
       <button class="t-btn" data-sec="150">2:30</button>
       <button class="t-btn" data-sec="180">3:00</button>
     </div>
-    <button class="t-btn ios-sync" id="iosTimerToggleBtn" title="Системный таймер iPhone через Команды">🔒 iOS</button>
     <button class="t-btn play" id="timerToggleBtn">▶</button>
   </div>
 
@@ -1043,7 +1083,7 @@
           { id: 'sa_chest_row', name: 'Рычажная тяга одной рукой с опорой грудью', sets: 2, unilateral: true, minR: 8, maxR: 12, rir: '1–2', rest: 120, restTxt: '2 мин после пары', tip: 'Начинай со слабой стороны, на сильной делай ровно столько же повторов.', ytQuery: 'рычажная тяга одной рукой в тренажере с упором в грудь техника' },
           { id: 'pec_deck', name: 'Бабочка', sets: 2, minR: 10, maxR: 15, rir: '1–2', rest: 105, restTxt: '1,5–2 мин', tip: 'Рычаги независимые — своди симметрично, плечи опущены.', ytQuery: 'сведение рук в тренажере бабочка пек дек техника выполнения' },
           { id: 'seated_lat_raise', name: 'Махи гантелями сидя', sets: 3, minR: 12, maxR: 20, rir: '1–2', rest: 105, restTxt: '1,5–2 мин', tip: 'Гантели работают независимо. Подъём чуть вперёд в плоскости лопатки.', ytQuery: 'махи гантелями в стороны сидя на среднюю дельту техника' },
-          { id: 'cable_pullover', name: 'Пуловер в кроссовере с колен', sets: 2, minR: 12, maxR: 15, rir: '1–2', rest: 105, restTxt: '1,5–2 мин', tip: 'Руки почти прямые, тяни дугой к бёдрам за счёт широчайших, равномерно обеими руками.', ytQuery: 'пуловер в кроссовере с колен на широчайшие техника выполнения' },
+          { id: 'cable_pullover', name: 'Пуловер в кроссовере с колен', sets: 2, minR: 12, maxR: 15, rir: '1–2', rest: 105, restTxt: '1,5–2 мин', tip: 'Лёгкий сгиб в локтях без разгибания внизу, тяни дугой к бёдрам за счёт широчайших.', ytQuery: 'пуловер в кроссовере с колен на широчайшие техника выполнения' },
           { id: 'sa_preacher_curl', name: 'Сгибания одной рукой с гантелью (Скотт)', sets: 2, unilateral: true, minR: 8, maxR: 12, rir: '1–2', rest: 30, restTxt: 'Суперсет (30с)', superset: 'a', tip: 'Начинай со слабой руки. Контроль нижней точки без рывка, затем трицепс.', ytQuery: 'сгибание одной руки с гантелью на скамье скотта техника выполнения' },
           { id: 'oh_triceps', name: 'Разгибание рук из-за головы в блоке (двумя)', sets: 2, minR: 10, maxR: 15, rir: '1–2', rest: 105, restTxt: '1,5–2 мин после пары', superset: 'b', tip: 'Двумя руками с канатом. После подхода отдых 1,5–2 мин и повтор круга.', ytQuery: 'разгибание рук из за головы в кроссовере на трицепс техника' }
         ]
@@ -1085,12 +1125,13 @@
         short: 'СБ',
         label: 'Низ Задн',
         title: 'Суббота — Низ (задняя цепь)',
-        meta: '16 рабочих подходов · 65–75 мин',
-        totalSets: 16,
+        meta: '19 рабочих подходов · 75–85 мин',
+        totalSets: 19,
         exercises: [
           { id: 'db_rdl', name: 'Румынская тяга с гантелями (RDL)', sets: 3, minR: 8, maxR: 12, rir: '2–3', rest: 210, restTxt: '3–4 мин', tip: 'Отводи таз ровно назад без перекоса. При усталости хвата бери лямки.', ytQuery: 'румынская тяга с гантелями техника выполнения на бицепс бедра' },
+          { id: 'hip_thrust', name: 'Ягодичный мост', sets: 3, minR: 8, maxR: 12, rir: '1–2', rest: 150, restTxt: '2,5 мин', tip: 'Подбородок слегка к груди, вверху пауза 1 сек и сжатие ягодиц без переразгибания поясницы.', ytQuery: 'ягодичный мост со штангой или в тренажере техника выполнения' },
           { id: 'sl_leg_press', name: 'Жим платформы одной ногой', sets: 4, unilateral: true, minR: 8, maxR: 12, rir: '2', rest: 150, restTxt: '2,5 мин после пары', tip: 'Начинай со слабой ноги. Поясница и таз плотно прижаты к спинке.', ytQuery: 'жим платформы одной ногой в тренажере техника выполнения' },
-          { id: 'sl_lying_leg_curl', name: 'Сгибания по одной ноге лёжа', sets: 3, unilateral: true, minR: 10, maxR: 15, rir: '1–2', rest: 90, restTxt: '1,5 мин после пары', tip: 'Начинай со слабой ноги. Контролируемый темп, без рывков.', ytQuery: 'сгибание одной ноги лежа в тренажере техника выполнения' },
+          { id: 'sl_lying_leg_curl', name: 'Сгибания по одной ноге лёжа', sets: 3, unilateral: true, minR: 10, maxR: 15, rir: '1–2', rest: 90, restTxt: '1,5 мин после пары', tip: 'Начинай со слабой ноги. Таз плотно прижат к скамье, без рывков.', ytQuery: 'сгибание одной ноги лежа в тренажере техника выполнения' },
           { id: 'standing_calves', name: 'Икры двумя ногами (почти прямое колено)', sets: 4, minR: 10, maxR: 20, rir: '1–2', rest: 105, restTxt: '1,5–2 мин', tip: 'Полная амплитуда с паузой в растяжении 1–2 сек.', ytQuery: 'подъем на носки стоя на икры техника выполнения' },
           { id: 'hanging_knees', name: 'Подъёмы согнутых коленей в висе', sets: 2, minR: 8, maxR: 15, rir: '1–2', rest: 90, restTxt: '1,5 мин', tip: 'Контроль корпуса, без раскачки.', ytQuery: 'подъем коленей в висе на пресс техника выполнения с подкручиванием таза' }
         ]
@@ -1102,7 +1143,7 @@
       ['Спина суммарно', '12', '0', '12'],
       ['Квадрицепс', '11', '0', '11'],
       ['Задняя пов-ть бедра', '9', '0', '9'],
-      ['Ягодицы', '3', '8 × 0.5 = 4', '7'],
+      ['Ягодицы', '6', '8 × 0.5 = 4', '10'],
       ['Икры', '8', '0', '8'],
       ['Средняя дельта', '6', '0', '6'],
       ['Задняя дельта', '2', '5 × 0.5 = 2.5', '4.5'],
@@ -1116,16 +1157,14 @@
       history: 'podhod_ul_history_v1',
       drafts: 'podhod_ul_drafts_v1',
       setups: 'podhod_ul_setups_v1',
-      timer: 'podhod_ul_timer_v1',
-      iosTimer: 'podhod_ul_ios_timer_v1'
+      timer: 'podhod_ul_timer_v1'
     };
 
     let state = {
       activeDay: 'mon',
       history: JSON.parse(localStorage.getItem(KEYS.history) || '[]'),
       drafts: JSON.parse(localStorage.getItem(KEYS.drafts) || '{}'),
-      setups: JSON.parse(localStorage.getItem(KEYS.setups) || '{}'),
-      iosTimer: localStorage.getItem(KEYS.iosTimer) === '1'
+      setups: JSON.parse(localStorage.getItem(KEYS.setups) || '{}')
     };
 
     let modalResolve = null;
@@ -1185,7 +1224,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2100);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     function todayISO() {
@@ -1225,8 +1264,9 @@
       }
       const draft = state.drafts[dayId];
       if (!draft.date) draft.date = todayISO();
+      if (!draft.sets || typeof draft.sets !== 'object') draft.sets = {};
       day.exercises.forEach(ex => {
-        if (!draft.sets[ex.id]) draft.sets[ex.id] = {};
+        if (!draft.sets[ex.id] || typeof draft.sets[ex.id] !== 'object') draft.sets[ex.id] = {};
         getRowsMeta(ex).forEach(r => {
           if (!draft.sets[ex.id][r.key]) {
             draft.sets[ex.id][r.key] = { w: '', r: '', rir: '', done: false };
@@ -1243,7 +1283,7 @@
     function findLastExerciseLog(exId) {
       for (const h of state.history) {
         if (h.exercises && h.exercises[exId]) {
-          const entries = Object.values(h.exercises[exId]).filter(s => s.done || s.w !== '' || s.r !== '');
+          const entries = Object.values(h.exercises[exId]).filter(s => s && (s.done || s.w !== '' || s.r !== ''));
           if (entries.length) return { date: h.date, sets: h.exercises[exId] };
         }
       }
@@ -1258,6 +1298,17 @@
       return doneRows.every(s => Number(s.r) >= ex.maxR);
     }
 
+    function checkUnilateralAsymmetry(ex, lastLog) {
+      if (!ex.unilateral || !lastLog) return false;
+      for (let i = 1; i <= ex.sets; i++) {
+        const l = lastLog.sets[`${i}L`];
+        const r = lastLog.sets[`${i}R`];
+        if (l && r && l.r !== '' && r.r !== '' && Number(l.r) !== Number(r.r)) return true;
+        if (l && r && l.w !== '' && r.w !== '' && Number(l.w) !== Number(r.w)) return true;
+      }
+      return false;
+    }
+
     function formatLastSummary(ex, lastLog) {
       if (!lastLog) return '';
       const rows = getRowsMeta(ex);
@@ -1270,22 +1321,34 @@
       return parts.join(' · ');
     }
 
+    function getExerciseCompletedSets(ex, draft) {
+      if (!ex.unilateral) {
+        return getRowsMeta(ex).reduce((acc, r) => acc + (draft.sets[ex.id][r.key]?.done ? 1 : 0), 0);
+      }
+      let sum = 0;
+      for (let i = 1; i <= ex.sets; i++) {
+        const l = draft.sets[ex.id][`${i}L`]?.done;
+        const p = draft.sets[ex.id][`${i}R`]?.done;
+        if (l && p) sum += 1;
+        else if (l || p) sum += 0.5;
+      }
+      return sum;
+    }
+
+    function updateExerciseCounterUI(ex, draft, cardEl) {
+      const done = getExerciseCompletedSets(ex, draft);
+      const counterEl = cardEl.querySelector('.ex-counter');
+      if (!counterEl) return;
+      counterEl.textContent = `${done}/${ex.sets} ✓`;
+      counterEl.classList.toggle('complete', done >= ex.sets);
+    }
+
     function updateProgressUI() {
       const day = PROGRAM.find(d => d.id === state.activeDay);
       const draft = ensureDraft(state.activeDay);
       let completed = 0;
       day.exercises.forEach(ex => {
-        const rows = getRowsMeta(ex);
-        if (!ex.unilateral) {
-          rows.forEach(r => { if (draft.sets[ex.id][r.key].done) completed += 1; });
-        } else {
-          for (let i = 1; i <= ex.sets; i++) {
-            const l = draft.sets[ex.id][`${i}L`].done;
-            const p = draft.sets[ex.id][`${i}R`].done;
-            if (l && p) completed += 1;
-            else if (l || p) completed += 0.5;
-          }
-        }
+        completed += getExerciseCompletedSets(ex, draft);
       });
       const pct = Math.min(100, Math.round((completed / day.totalSets) * 100));
       document.getElementById('progressText').textContent = `${completed} / ${day.totalSets}`;
@@ -1328,11 +1391,13 @@
       container.innerHTML = day.exercises.map(ex => {
         const lastLog = findLastExerciseLog(ex.id);
         const progReady = checkProgressionReady(ex, lastLog);
+        const hasAsym = checkUnilateralAsymmetry(ex, lastLog);
         const lastTxt = formatLastSummary(ex, lastLog);
         const setupNote = state.setups[ex.id] || '';
         const rows = getRowsMeta(ex);
         const ssClass = ex.superset ? `superset-${ex.superset}` : '';
         const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.ytQuery || (ex.name + ' техника выполнения'))}`;
+        const doneSets = getExerciseCompletedSets(ex, draft);
 
         return `
           <div class="ex-card ${ssClass}" data-ex="${ex.id}">
@@ -1346,9 +1411,11 @@
                   ${ex.unilateral ? `<span class="badge uni">По 1 стороне</span>` : ''}
                   ${ex.superset ? `<span class="badge superset">Суперсет ${ex.superset.toUpperCase()}</span>` : ''}
                   ${progReady ? `<span class="badge prog">+ вес!</span>` : ''}
+                  ${hasAsym ? `<span class="badge asym">Сравнить Л/П</span>` : ''}
                 </div>
               </div>
               <div class="ex-actions">
+                <span class="ex-counter ${doneSets >= ex.sets ? 'complete' : ''}">${doneSets}/${ex.sets} ✓</span>
                 <a class="yt-btn" href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="Техника на YouTube">▶ Техника</a>
                 <button class="setup-toggle ${setupNote ? 'has-note' : ''}" data-setup-btn="${ex.id}" title="Настройки тренажёра">⚙</button>
               </div>
@@ -1444,6 +1511,7 @@
           s.done = !s.done;
           saveDrafts();
           btn.closest('.set-row').classList.toggle('done', s.done);
+          updateExerciseCounterUI(ex, draft, btn.closest('.ex-card'));
           updateProgressUI();
           if (s.done) {
             if (!ex || !ex.unilateral) {
@@ -1546,7 +1614,7 @@
           const keys = Object.keys(exLog);
           const isUni = keys.some(k => k.endsWith('L') || k.endsWith('R'));
           if (!isUni) {
-            Object.values(exLog).forEach(s => { if (s.done) totalSets += 1; });
+            Object.values(exLog).forEach(s => { if (s && s.done) totalSets += 1; });
           } else {
             const nums = new Set(keys.map(k => k.replace(/[LR]$/, '')));
             nums.forEach(n => {
@@ -1599,7 +1667,8 @@
             <div class="history-body">
               ${h.note ? `<div style="margin-top:10px;color:var(--blue);font-size:13px">📝 ${h.note}</div>` : ''}
               ${exHtml}
-              <div style="margin-top:12px">
+              <div class="hist-actions">
+                <button class="btn btn-sm" data-load-h="${h.id}">Открыть в черновике</button>
                 <button class="btn btn-danger btn-sm" data-del-h="${h.id}">Удалить запись</button>
               </div>
             </div>
@@ -1609,6 +1678,29 @@
 
       list.querySelectorAll('.history-head').forEach(head => {
         head.addEventListener('click', () => head.parentElement.classList.toggle('open'));
+      });
+
+      list.querySelectorAll('[data-load-h]').forEach(btn => {
+        btn.addEventListener('click', async e => {
+          e.stopPropagation();
+          const rec = state.history.find(x => x.id === btn.dataset.loadH);
+          if (!rec) return;
+          const ok = await askConfirm('Загрузить в черновик?', `Текущий черновик дня «${rec.dayTitle}» будет заменён данными этой записи.`);
+          if (!ok) return;
+          state.activeDay = rec.dayId || 'mon';
+          state.drafts[state.activeDay] = {
+            date: rec.date || todayISO(),
+            bodyWeight: rec.bodyWeight || '',
+            note: rec.note || '',
+            sets: JSON.parse(JSON.stringify(rec.exercises || {}))
+          };
+          ensureDraft(state.activeDay);
+          saveDrafts();
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'workout'));
+          document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-workout'));
+          renderWorkout();
+          showToast('Запись загружена в черновик');
+        });
       });
 
       list.querySelectorAll('[data-del-h]').forEach(btn => {
@@ -1628,6 +1720,7 @@
 
     function renderChart(exId) {
       const wrap = document.getElementById('chartWrap');
+      const meta = document.getElementById('chartMeta');
       const points = [];
       [...state.history].reverse().forEach(h => {
         const exLog = h.exercises && h.exercises[exId];
@@ -1644,8 +1737,17 @@
         if (maxE1RM > 0) points.push({ date: h.date.slice(5), w: maxW, e1rm: Math.round(maxE1RM * 10) / 10 });
       });
 
+      if (!points.length) {
+        meta.innerHTML = '';
+        wrap.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center">Пока нет записей с весом и повторами для этого упражнения.</div>`;
+        return;
+      }
+
+      const lastPt = points[points.length - 1];
+      meta.innerHTML = `<span>Последний вес: <strong>${lastPt.w} кг</strong></span><span>Расч. 1ПМ: <strong>${lastPt.e1rm} кг</strong></span>`;
+
       if (points.length < 2) {
-        wrap.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center">Нужно минимум 2 сохранённые тренировки<br>с весом и повторами для графика.</div>`;
+        wrap.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center">Нужно минимум 2 тренировки для построения линии прогресса.</div>`;
         return;
       }
 
@@ -1690,22 +1792,6 @@
 
     let timer = JSON.parse(localStorage.getItem(KEYS.timer) || 'null') || { endAt: null, remaining: 150, running: false };
     function saveTimerState() { localStorage.setItem(KEYS.timer, JSON.stringify(timer)); }
-    function updateIosToggleUI() { document.getElementById('iosTimerToggleBtn').classList.toggle('on', state.iosTimer); }
-
-    function triggerIosShortcutTimer(sec) {
-      const a = document.createElement('a');
-      a.href = `shortcuts://run-shortcut?name=PodhodTimer&input=text&text=${Math.max(1, Math.round(sec))}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    document.getElementById('iosTimerToggleBtn').addEventListener('click', () => {
-      state.iosTimer = !state.iosTimer;
-      localStorage.setItem(KEYS.iosTimer, state.iosTimer ? '1' : '0');
-      updateIosToggleUI();
-      showToast(state.iosTimer ? 'Таймер экрана блокировки ВКЛ' : 'Таймер экрана блокировки ВЫКЛ');
-    });
 
     function fmtTime(sec) {
       const s = Math.max(0, Math.ceil(sec));
@@ -1745,8 +1831,32 @@
       document.getElementById('timerPill').classList.remove('finished');
       saveTimerState();
       updateTimerUI();
-      if (state.iosTimer) triggerIosShortcutTimer(sec);
     }
+
+    document.getElementById('timerDisplay').addEventListener('click', () => {
+      unlockAudio();
+      if (timer.running && timer.endAt) {
+        timer.endAt += 15000;
+        saveTimerState();
+        updateTimerUI();
+        showToast('+15 сек к отдыху');
+      } else {
+        timer.remaining = (timer.remaining || 0) + 15;
+        saveTimerState();
+        updateTimerUI();
+        showToast('+15 сек к таймеру');
+      }
+    });
+
+    document.getElementById('timerDisplay').addEventListener('dblclick', () => {
+      timer.running = false;
+      timer.endAt = null;
+      timer.remaining = 150;
+      document.getElementById('timerPill').classList.remove('finished');
+      saveTimerState();
+      updateTimerUI();
+      showToast('Таймер сброшен на 2:30');
+    });
 
     document.getElementById('timerToggleBtn').addEventListener('click', () => {
       unlockAudio();
@@ -1775,6 +1885,47 @@
       });
     });
 
+    function buildBackupPayload() {
+      return {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        program: 'Upper/Lower 73 sets (Unilateral Balance)',
+        history: state.history,
+        setups: state.setups,
+        drafts: state.drafts
+      };
+    }
+
+    function applyImportedData(rawText) {
+      const data = JSON.parse(rawText);
+      let importedCount = 0;
+
+      if (Array.isArray(data.history)) {
+        const validHistory = data.history.filter(h => h && typeof h === 'object' && h.id);
+        const map = new Map(state.history.map(h => [h.id, h]));
+        validHistory.forEach(h => {
+          map.set(h.id, h);
+          importedCount++;
+        });
+        state.history = Array.from(map.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        saveHistory();
+      }
+
+      if (data.setups && typeof data.setups === 'object') {
+        state.setups = { ...state.setups, ...data.setups };
+        saveSetups();
+      }
+
+      if (data.drafts && typeof data.drafts === 'object') {
+        state.drafts = { ...state.drafts, ...data.drafts };
+        saveDrafts();
+      }
+
+      state.activeDay = getNextDayId();
+      renderWorkout();
+      showToast(importedCount ? `Перенесено тренировок: ${importedCount}` : 'Настройки и черновики перенесены');
+    }
+
     function downloadFile(filename, content, mime) {
       const url = URL.createObjectURL(new Blob([content], { type: mime }));
       const a = document.createElement('a');
@@ -1784,14 +1935,38 @@
     }
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        program: 'Upper/Lower 70 sets (Unilateral Balance)',
-        history: state.history,
-        setups: state.setups
-      };
-      downloadFile(`podhod-backup-${todayISO()}.json`, JSON.stringify(payload, null, 2), 'application/json');
-      showToast('JSON скачан');
+      const jsonStr = JSON.stringify(buildBackupPayload(), null, 2);
+      downloadFile(`podhod-backup-${todayISO()}.json`, jsonStr, 'application/json');
+      showToast('Файл прогресса (JSON) скачан');
+    });
+
+    document.getElementById('copyBackupCodeBtn').addEventListener('click', async () => {
+      const jsonStr = JSON.stringify(buildBackupPayload());
+      document.getElementById('transferCodeBox').value = jsonStr;
+      try {
+        await navigator.clipboard.writeText(jsonStr);
+        showToast('Код прогресса скопирован в буфер!');
+      } catch (e) {
+        const box = document.getElementById('transferCodeBox');
+        box.focus();
+        box.select();
+        document.execCommand('copy');
+        showToast('Код прогресса скопирован!');
+      }
+    });
+
+    document.getElementById('importTextCodeBtn').addEventListener('click', () => {
+      const raw = document.getElementById('transferCodeBox').value.trim();
+      if (!raw) {
+        showToast('Сначала вставь JSON-код в поле выше');
+        return;
+      }
+      try {
+        applyImportedData(raw);
+        document.getElementById('transferCodeBox').value = '';
+      } catch (err) {
+        showToast('Неверный формат кода (нужен JSON)');
+      }
     });
 
     document.getElementById('exportTextBtn').addEventListener('click', () => {
@@ -1811,7 +1986,7 @@
         lines.push('');
       });
       downloadFile(`podhod-log-${todayISO()}.txt`, lines.join('\n'), 'text/plain;charset=utf-8');
-      showToast('Текст скачан');
+      showToast('Текстовый отчёт скачан');
     });
 
     document.getElementById('importJsonInput').addEventListener('change', e => {
@@ -1820,20 +1995,10 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const data = JSON.parse(reader.result);
-          if (Array.isArray(data.history)) {
-            const map = new Map(state.history.map(h => [h.id, h]));
-            data.history.forEach(h => map.set(h.id, h));
-            state.history = Array.from(map.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-            saveHistory();
-          }
-          if (data.setups && typeof data.setups === 'object') {
-            state.setups = { ...state.setups, ...data.setups };
-            saveSetups();
-          }
-          renderWorkout();
-          showToast('Данные успешно импортированы');
-        } catch (err) { showToast('Ошибка чтения JSON'); }
+          applyImportedData(reader.result);
+        } catch (err) {
+          showToast('Ошибка чтения JSON-файла');
+        }
       };
       reader.readAsText(file);
       e.target.value = '';
@@ -1849,7 +2014,6 @@
     });
 
     state.activeDay = getNextDayId();
-    updateIosToggleUI();
     renderWorkout();
     updateTimerUI();
   </script>
